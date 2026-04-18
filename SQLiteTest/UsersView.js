@@ -19,16 +19,16 @@ function showTableError(tbody, message) {
     tbody.appendChild(row);
 }
 
+function addCell(row, val) {
+    const cell = document.createElement('td');
+    cell.textContent = val;
+    row.appendChild(cell);
+}
+
 function appendUser(user, tbody) {
     const row = document.createElement('tr');
-    const idCell = document.createElement('td');
-    const nameCell = document.createElement('td');
-
-    idCell.textContent = user.id;
-    nameCell.textContent = user.name;
-
-    row.appendChild(idCell);
-    row.appendChild(nameCell);
+    addCell(row, user.id);
+    addCell(row, user.name);
     tbody.appendChild(row);
 }
 
