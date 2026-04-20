@@ -1,40 +1,12 @@
 
-function getTableBody() {
-    return document.querySelector('#usersTable tbody');
-}
-
-function clearUsersTable() {
-    const tbody = getTableBody();
-    tbody.innerHTML = '';
-}
-
 function showTableError(tbody, message) {
-    const row = document.createElement('tr');
-    const cell = document.createElement('td');
-
-    cell.colSpan = 2;
-    cell.textContent = message;
-
-    row.appendChild(cell);
-    tbody.appendChild(row);
-}
-
-function addCell(row, val) {
-    const cell = document.createElement('td');
-    cell.textContent = val;
-    row.appendChild(cell);
-}
-
-function appendUser(user, tbody) {
-    const row = document.createElement('tr');
-    addCell(row, user.id);
-    addCell(row, user.name);
-    tbody.appendChild(row);
+    const tr = $('<tr>').appendTo(tbody);
+    tr.append(`<td colSpan="2">${message}</td>`);
 }
 
 function loadUsers() {
-    clearUsersTable();
-    const tbody = getTableBody();
+    const tbody = $('#usersTable tbody');
+    tbody.html('');
 
     fetch('GetUsers.php')
         .then(response => response.json())
@@ -45,7 +17,9 @@ function loadUsers() {
             }
 
             data.forEach(user => {
-                appendUser(user, tbody);
+                const tr = $('<tr>').appendTo(tbody);
+                tr.append(`<td>${user.id}</td>`);
+                tr.append(`<td>${user.name}</td>`);
             });
         })
         .catch(error => {
@@ -55,10 +29,9 @@ function loadUsers() {
 }
 
 function main() {
-    const refreshButton = document.getElementById('refreshButton');
-    if (refreshButton) {
-        refreshButton.addEventListener('click', loadUsers);
-    }
+    $('#refreshButton').on('click', () => {
+        loadUsers();
+    });
 
     loadUsers();
 }
