@@ -78,24 +78,43 @@
 
 <script>
 $(function () {
+    const rowCmd = (cap) => {
+        return $('<button>', {
+            "class": "cmdRow",
+            "text": cap
+        });
+    }
     const addRow = (val) => {
         const input = $('<input>', {
             type: "text",
             name: "name",
             val: val
         });
-        const button = $('<button>', {
-            "class": "cmdRow",
-            "text": "-"
-        });
+        const btnRemove = rowCmd("-");
+        const btnUp = rowCmd( "↑");
+        const btnDown = rowCmd("↓");
 
         const tr = $('<tr>').append(
             $('<td>').append(input),
-            $('<td>').append(button)
+            $('<td>').append(btnRemove),
+            $('<td>').append(btnUp),
+            $('<td>').append(btnDown)
         );
 
-        button.on('click', () => {
+        btnRemove.on('click', () => {
             tr.remove();
+        });
+        btnUp.on('click', () => {
+            const prev = tr.prev('tr');
+            if (prev.length) {
+                tr.insertBefore(prev);
+            }
+        });
+        btnDown.on('click', () => {
+            const next = tr.next('tr');
+            if (next.length) {
+                tr.insertAfter(next);
+            }
         });
 
         $('#bodyMain').append(tr);
