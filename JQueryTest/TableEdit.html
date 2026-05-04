@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>TableEdit</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+    <style>
+        .divMain {
+            width: 500px;
+            margin: 100px auto;
+        }
+
+        input {
+            width: 300px;
+            font-size: 18px;
+            margin: 10px;
+            padding: 10px;
+        }
+
+        .cmdButton {
+            width: 130px;
+            height: 40px;
+            font-size: 16px;
+            background-color: lightseagreen;
+            color: white;
+            border: none;
+            margin: 20px;
+        }
+        .cmdRow {
+            width: 30px;
+            height: 30px;
+            font-size: 20px;
+            background-color: tomato;
+            color: white;
+            border: none;
+            border-radius: 15px;
+        }
+        button:hover {
+            cursor: pointer;
+        }
+
+        :root {
+            --bc: #8aa;
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        tr td {
+            border-top: 1px solid var(--bc);
+            border-bottom: 1px solid var(--bc);
+        }
+        tr td:first-child {
+            border-left: 1px solid var(--bc);
+        }
+        tr td:last-child {
+            border-right: 1px solid var(--bc);
+        }
+
+        tr:hover {
+            cursor: move;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="divMain">
+        <button class="cmdButton" id="addRow">追加</button>
+        <button class="cmdButton" id="getValues">値取得</button>
+        <table>
+            <tbody id="bodyMain"></tbody>
+        </table>
+    </div>
+
+<script>
+$(function () {
+    const addRow = (val) => {
+        const input = $('<input>', {
+            type: "text",
+            name: "name",
+            val: val
+        });
+        const button = $('<button>', {
+            "class": "cmdRow",
+            "text": "-"
+        });
+
+        const tr = $('<tr>').append(
+            $('<td>').append(input),
+            $('<td>').append(button)
+        );
+
+        button.on('click', () => {
+            tr.remove();
+        });
+
+        $('#bodyMain').append(tr);
+    }
+
+    const onAddRow = () => {
+        const numPrev = $('#bodyMain').children().length;
+        addRow('item ' + (numPrev + 1));
+    }
+
+    const onGetValues = () => {
+        var names = $('input[name="name"]');
+        var values = names.map((i, e) => $(e).val()).get();
+        alert(values.join(','));
+    }
+
+    $('#bodyMain').sortable();
+    $('#addRow').click(onAddRow);
+    $('#getValues').click(onGetValues);
+
+    onAddRow();
+    onAddRow();
+});
+</script>
+</body>
+
+</html>
