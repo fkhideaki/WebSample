@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>SlickTest</title>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+
+    <style>
+        .container {
+            width: 40%;
+            margin: 0 auto;
+        }
+        .btn
+        {
+            top: 0;
+            right: 0;
+            height: 25px;
+            width: 25px;
+            padding: 16px;
+            background: #2e77ab;
+            position: absolute;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .btn .bar1, .btn .bar2, .btn .bar3
+        {
+            height: 4px;
+            width: 100%;
+            display: block;
+            background: #ffffff;
+        }
+        .close-btn
+        {
+            top: 0;
+            right: 0;
+            height: 15px;
+            width: 15px;
+            padding: 20px;
+            background: #7e8edd;
+            position: absolute;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .close-btn .bar1
+        {
+            transform: rotate(-130deg);
+            height: 4px;
+            width: 90%;
+            display: block;
+            background: #ffffff;
+            position: absolute;
+        }
+        .close-btn .bar2
+        {
+            display: none;
+        }
+        .close-btn .bar3
+        {
+            transform: rotateZ(130deg);
+            height: 4px;
+            width: 90%;
+            display: block;
+            background: #ffffff;
+            position: absolute;
+        }
+        .menu
+        {
+            display: none;
+        }
+        .open-menu
+        {
+            width: 100%;
+            background: #2e77ab;
+            display: flex;
+            align-items: center;
+            transition: 5s all;
+        }
+        .open-menu ul
+        {
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            flex-direction: column;
+        }
+        .open-menu ul li
+        {
+            list-style: none;
+            padding: 6px;
+        }
+        .open-menu ul li a
+        {
+            text-decoration: none;
+            font-size: 2vw;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        .open-menu ul li a:hover
+        {
+            border-bottom: 2px solid #ffffff;
+            transition: 0.2s all;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="btn">
+            <span class="bar1"></span>
+            <span class="bar2"></span>
+            <span class="bar3"></span>
+        </div>
+        <div class="menu">
+            <ul>
+            <li><a href="#">トップページ</a></li>
+            <li><a href="#">会社概要</a></li>
+            <li><a href="#">製品・サービス</a></li>
+            <li><a href="#">お問い合わせ</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+<script>
+$(".btn").on("click", function(){
+    $(".btn").toggleClass("close-btn");
+    $(".menu").toggleClass("open-menu");
+});
+</script>
+
+</html>
