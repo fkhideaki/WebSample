@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>SlickTest</title>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <style>
+        .sliderArea {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        .slick-slide {
+            margin: 0 5px;
+        }
+        .slick-prev, .slick-next {
+            z-index: 1;
+        }
+        .slick-prev:before, .slick-next:before {
+            color: #000;
+        }
+        .slick-slide {
+            transition: all ease-in-out .3s;
+            opacity: .2;
+        }
+        .slick-active {
+            opacity: 1;
+        }
+        .slick-current {
+            opacity: 1;
+        }
+        .thumb {
+            margin: 20px 0 0;
+        }
+        .thumb .slick-slide {
+            cursor: pointer;
+        }
+        .thumb .slick-slide:hover {
+            opacity: .7;
+        }
+        .slider {
+            height:150px;
+        }
+        .slide01 {
+            display: block;
+            background-color: #f44336;
+            height:150px !important;
+        }
+        .slide02 {
+            display: block;
+            background-color: #0d47a1;
+            height:150px !important;
+        }
+        .slide03 {
+            display: block;
+            background-color: #ffeb3b;
+            height:150px !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="section">
+    <div class="sliderArea">
+        <div class="test01 slider">
+        <div class="slide01">red</div>
+        <div class="slide02">blue</div>
+        <div class="slide03">yellow</div>
+        </div>
+    </div>
+    </div>
+</body>
+
+<script>
+$(function() {
+  $(".test01").slick({
+    autoplay: true,
+    autoplaySpeed: 4000,
+    dots: true,
+  });
+});
+</script>
+
+</html>
